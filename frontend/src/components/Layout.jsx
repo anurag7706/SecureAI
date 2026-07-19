@@ -74,7 +74,7 @@ export default function Layout() {
               </div>
               <div className="leading-tight">
                 <div className="text-sm font-bold tracking-tight">
-                  Secure<span className="text-emerald-400">AI</span>-G
+                  Secure<span className="text-emerald-400">AI</span>
                   <span className="ml-1.5 text-[10px] mono text-slate-500 font-medium">v1.0</span>
                 </div>
                 <div className="text-[10px] text-slate-500 mono tracking-widest uppercase">by Anurag Mishra</div>

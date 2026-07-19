@@ -22,24 +22,24 @@ export default function AARM() {
       />
 
       <DiagramFrame title="AARM Decision Flow" subtitle="proposed action → intent → risk → policy → execute or reject" viewBox="0 0 820 380" height={420}>
-        <LayerBand x="20" y="20" w="780" h="340" label="AARM Runtime" tone="emerald" />
+        <LayerBand x="20" y="20" w="780" h="340" label="AARM Runtime" tone="emerald" animated />
 
-        <Node x="40" y="60" w="140" h="56" title="LLM Agent" sub="proposes action" tone="sky" />
-        <Node x="220" y="60" w="140" h="56" title="Intent Parser" sub="verb + params" tone="emerald" />
-        <Node x="400" y="60" w="140" h="56" title="Risk Scorer" sub="blast radius" tone="emerald" />
-        <Node x="580" y="60" w="200" h="56" title="Policy Engine" sub="OPA / Rego / custom" tone="emerald" />
+        <Node x="40" y="60" w="140" h="56" title="LLM Agent" sub="proposes action" tone="sky" animated />
+        <Node x="220" y="60" w="140" h="56" title="Intent Parser" sub="verb + params" tone="emerald" animated />
+        <Node x="400" y="60" w="140" h="56" title="Risk Scorer" sub="blast radius" tone="emerald" animated />
+        <Node x="580" y="60" w="200" h="56" title="Policy Engine" sub="OPA / Rego / custom" tone="emerald" animated />
 
-        <Node x="110" y="180" w="170" h="56" title="Allow → Execute" sub="low risk" tone="emerald" />
-        <Node x="320" y="180" w="170" h="56" title="HITL Required" sub="medium risk" tone="amber" />
+        <Node x="110" y="180" w="170" h="56" title="Allow → Execute" sub="low risk" tone="emerald" animated />
+        <Node x="320" y="180" w="170" h="56" title="HITL Required" sub="medium risk" tone="amber" animated />
         <Node x="530" y="180" w="170" h="56" title="Reject + Alert" sub="policy violation" tone="rose" />
 
         <Node x="260" y="290" w="300" h="46" title="Tamper-Evident Audit Log" sub="hash-chained · append-only" tone="slate" />
 
-        <Arrow x1="180" y1="88" x2="220" y2="88" tone="sky" />
+        <Arrow x1="180" y1="88" x2="220" y2="88" tone="sky" animated />
         <Arrow x1="360" y1="88" x2="400" y2="88" />
         <Arrow x1="540" y1="88" x2="580" y2="88" />
-        <Arrow x1="640" y1="116" x2="195" y2="178" tone="emerald" />
-        <Arrow x1="680" y1="116" x2="405" y2="178" tone="amber" />
+        <Arrow x1="640" y1="116" x2="195" y2="178" tone="emerald" animated />
+        <Arrow x1="680" y1="116" x2="405" y2="178" tone="amber" animated />
         <Arrow x1="720" y1="116" x2="615" y2="178" tone="rose" />
 
         <Arrow x1="195" y1="236" x2="350" y2="288" tone="emerald" dashed />

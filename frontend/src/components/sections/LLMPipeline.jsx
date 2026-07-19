@@ -28,20 +28,27 @@ export default function LLMPipeline() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className="flex-1 min-w-[140px] rounded-lg border border-emerald-500/20 bg-emerald-500/[0.04] p-4 text-center"
+                  className="flex-1 min-w-[140px] rounded-lg border border-emerald-500/20 bg-emerald-500/[0.04] p-4 text-center relative"
                 >
                   <div className="mx-auto w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
                     <Icon className="w-5 h-5 text-emerald-300" />
                   </div>
                   <div className="mt-3 text-sm font-semibold text-slate-100">{stage.name}</div>
                   <div className="mt-1 text-[10px] mono text-slate-500 uppercase tracking-wider">{stage.sub}</div>
+                  <div className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-slate-900 border border-emerald-500/40 text-[10px] mono text-emerald-400 flex items-center justify-center">
+                    {stage.id}
+                  </div>
                 </motion.div>
                 {i < LLM_STAGES.length - 1 && (
-                  <div className="flex items-center">
-                    <div className="relative w-6 h-px bg-emerald-500/30">
-                      <div className="absolute inset-0 flow-line bg-gradient-to-r from-transparent via-emerald-400 to-transparent" />
-                    </div>
-                    <ChevronRight className="w-3 h-3 text-emerald-500/50 -ml-1" />
+                  <div className="flex items-center relative">
+                    <svg width="36" height="24" viewBox="0 0 36 24" className="text-emerald-500/60">
+                      <defs>
+                        <marker id="tri-em" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="#10b981" />
+                        </marker>
+                      </defs>
+                      <line x1="0" y1="12" x2="30" y2="12" stroke="#10b981" strokeWidth="1.4" strokeDasharray="4 3" markerEnd="url(#tri-em)" className="flow-dash" />
+                    </svg>
                   </div>
                 )}
               </React.Fragment>

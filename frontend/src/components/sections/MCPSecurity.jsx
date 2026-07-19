@@ -42,7 +42,18 @@ export default function MCPSecurity() {
                   <div className="mt-2 text-sm font-semibold text-slate-100">{n.label}</div>
                   <div className="mt-1 text-[10px] mono text-slate-500">{n.sub}</div>
                 </motion.div>
-                {i < arr.length - 1 && <div className="relative w-8 h-px bg-emerald-500/30"><div className="absolute inset-0 flow-line bg-gradient-to-r from-transparent via-emerald-400 to-transparent" /></div>}
+                {i < arr.length - 1 && (
+                  <div className="relative w-8 h-6">
+                    <svg viewBox="0 0 32 24" className="w-full h-full">
+                      <line x1="0" y1="12" x2="26" y2="12" stroke="#10b981" strokeWidth="1.5" strokeDasharray="4 3" className="flow-dash" markerEnd="url(#tri-em-mcp)" />
+                      <defs>
+                        <marker id="tri-em-mcp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                          <path d="M0,0 L10,5 L0,10 z" fill="#10b981" />
+                        </marker>
+                      </defs>
+                    </svg>
+                  </div>
+                )}
               </React.Fragment>
             );
           })}

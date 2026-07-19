@@ -25,24 +25,24 @@ export default function SupplyChain() {
       />
 
       <DiagramFrame title="AI Software Bill of Materials — Attack Surface" subtitle="Build → Sign → Register → Deploy" viewBox="0 0 820 440" height={480}>
-        <LayerBand x="20" y="20" w="780" h="90" label="Ingredients" tone="sky" />
-        <Node x="50" y="45" w="150" h="46" title="Base Weights" sub="HF hub / vendor" tone="sky" />
-        <Node x="220" y="45" w="150" h="46" title="Fine-tune Data" sub="jsonl / parquet" tone="sky" />
-        <Node x="390" y="45" w="150" h="46" title="System Prompt" sub="policy / rails" tone="sky" />
-        <Node x="560" y="45" w="210" h="46" title="Dependencies / Containers" sub="pypi · npm · docker" tone="sky" />
+        <LayerBand x="20" y="20" w="780" h="90" label="Ingredients" tone="sky" animated />
+        <Node x="50" y="45" w="150" h="46" title="Base Weights" sub="HF hub / vendor" tone="sky" animated />
+        <Node x="220" y="45" w="150" h="46" title="Fine-tune Data" sub="jsonl / parquet" tone="sky" animated />
+        <Node x="390" y="45" w="150" h="46" title="System Prompt" sub="policy / rails" tone="sky" animated />
+        <Node x="560" y="45" w="210" h="46" title="Dependencies / Containers" sub="pypi · npm · docker" tone="sky" animated />
         <AttackMarker x="200" y="115" id="SC1" label="Poisoned weights" />
         <AttackMarker x="720" y="115" id="SC2" label="Typosquat / trojan" />
 
-        <LayerBand x="20" y="140" w="780" h="90" label="Build Pipeline" tone="emerald" />
-        <Node x="50" y="165" w="170" h="46" title="CI Trainer" sub="ephemeral runner" tone="emerald" />
-        <Node x="240" y="165" w="170" h="46" title="Eval Suite" sub="Garak / Promptfoo" tone="emerald" />
-        <Node x="430" y="165" w="170" h="46" title="Model Card + SBOM" sub="provenance manifest" tone="emerald" />
-        <Node x="620" y="165" w="150" h="46" title="Signing (SLSA)" sub="cosign / DSSE" tone="emerald" />
+        <LayerBand x="20" y="140" w="780" h="90" label="Build Pipeline" tone="emerald" animated />
+        <Node x="50" y="165" w="170" h="46" title="CI Trainer" sub="ephemeral runner" tone="emerald" animated />
+        <Node x="240" y="165" w="170" h="46" title="Eval Suite" sub="Garak / Promptfoo" tone="emerald" animated />
+        <Node x="430" y="165" w="170" h="46" title="Model Card + SBOM" sub="provenance manifest" tone="emerald" animated />
+        <Node x="620" y="165" w="150" h="46" title="Signing (SLSA)" sub="cosign / DSSE" tone="emerald" animated />
         <AttackMarker x="120" y="235" id="SC3" label="Compromised runner" />
 
-        <LayerBand x="20" y="260" w="780" h="90" label="Registry" tone="amber" />
-        <Node x="200" y="285" w="200" h="46" title="Model Registry" sub="versioned + immutable" tone="amber" />
-        <Node x="420" y="285" w="200" h="46" title="Vector DB Index" sub="embedding artifacts" tone="amber" />
+        <LayerBand x="20" y="260" w="780" h="90" label="Registry" tone="amber" animated />
+        <Node x="200" y="285" w="200" h="46" title="Model Registry" sub="versioned + immutable" tone="amber" animated />
+        <Node x="420" y="285" w="200" h="46" title="Vector DB Index" sub="embedding artifacts" tone="amber" animated />
         <AttackMarker x="120" y="355" id="SC4" label="Registry hijack" />
 
         <LayerBand x="20" y="380" w="780" h="55" label="Deployment" tone="rose" />

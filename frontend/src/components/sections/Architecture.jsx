@@ -1,10 +1,54 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SectionHeader, InsightBox } from './_shared';
-import { ARCHITECTURE_LAYERS } from '../../data/mock';
-import { AlertTriangle, ArrowDown } from 'lucide-react';
+import { DiagramFrame, Node, AttackMarker, Arrow, LayerBand } from './_diagrams';
+import { AlertTriangle } from 'lucide-react';
 
-const COLORS = {
+const LAYER_CARDS = [
+  {
+    name: 'USER & EDGE',
+    tone: 'sky',
+    nodes: [{ title: 'User / Client', sub: 'Web · Mobile · API', risk: 'Prompt Injection · Jailbreaks · Credential Theft' }],
+  },
+  {
+    name: 'API & SECURITY GATEWAY',
+    tone: 'emerald',
+    nodes: [
+      { title: 'API Gateway', sub: 'Rate Limit · Routing · Load Balancing', risk: 'DoS · Bypass · Resource Exhaustion' },
+      { title: 'AI Firewall', sub: 'Input Guardrails · Prompt Inspection', risk: 'Evasion · Guardrail Bypass' },
+      { title: 'Output Guard', sub: 'Content Safety · PII Detection', risk: 'Bypass · Data Leakage' },
+    ],
+  },
+  {
+    name: 'AI PLATFORM',
+    tone: 'violet',
+    nodes: [
+      { title: 'Context Builder', sub: 'System Prompt · History', risk: 'TOMA · System Prompt Leak' },
+      { title: 'LLM Inference Engine', sub: 'Transformer · Alignment', risk: 'Jailbreak · Model Extraction' },
+    ],
+  },
+  {
+    name: 'EXTERNAL SERVICES',
+    tone: 'amber',
+    nodes: [
+      { title: 'RAG Pipeline', sub: 'Retrieve · Embed · Rank', risk: 'Document Poisoning · Indirect Injection' },
+      { title: 'MCP / Function Tools', sub: 'External APIs · Tool Exec', risk: 'Tool Abuse · MCP Injection · Data Exfil' },
+      { title: 'Memory Store', sub: 'Session · Long-term', risk: 'Memory Poisoning · Cross-Session Leakage' },
+    ],
+  },
+  {
+    name: 'DATA & INFRASTRUCTURE',
+    tone: 'rose',
+    nodes: [
+      { title: 'Vector DB', sub: 'Embeddings · Similarity', risk: 'Data Leakage · Embedding Inversion' },
+      { title: 'Document Store', sub: 'Source Docs · Chunks', risk: 'Tampering · Unauthorized Modification' },
+      { title: 'External APIs', sub: 'Databases · Third-Party', risk: 'Data Exfiltration · Supply Chain' },
+      { title: 'Cloud / K8s / GPU', sub: 'Compute · Network', risk: 'Privilege Escalation · Container Breakout' },
+    ],
+  },
+];
+
+const TONE_MAP = {
   sky: 'border-sky-500/30 bg-sky-500/5 text-sky-300',
   emerald: 'border-emerald-500/30 bg-emerald-500/5 text-emerald-300',
   violet: 'border-violet-500/30 bg-violet-500/5 text-violet-300',
@@ -17,23 +61,93 @@ export default function Architecture() {
     <>
       <SectionHeader
         id="architecture"
-        kicker="05 · Flow"
+        kicker="06 · End-to-End Flow"
         title="Enterprise LLM Architecture"
-        subtitle="Complete request flow through an enterprise AI system. Each component shows its function — and its risks in red."
+        subtitle="Complete request flow through an enterprise AI system. Each component shows its function — and its risks in red. Animated data-flow lines indicate live request paths."
       />
 
-      <div className="mt-8 space-y-4">
-        {ARCHITECTURE_LAYERS.map((layer, i) => (
+      {/* Full SVG architecture diagram */}
+      <DiagramFrame
+        title="Reference Architecture with Attack Surface"
+        subtitle="Request → Gateway → LLM → External → Data"
+        viewBox="0 0 900 640"
+        height={720}
+      >
+        {/* Layer bands */}
+        <LayerBand x="20" y="20" w="860" h="80" label="1 · User & Edge" tone="sky" />
+        <LayerBand x="20" y="115" w="860" h="90" label="2 · API & Security Gateway" tone="emerald" />
+        <LayerBand x="20" y="220" w="860" h="90" label="3 · AI Platform Core" tone="violet" />
+        <LayerBand x="20" y="325" w="860" h="90" label="4 · External Services" tone="amber" />
+        <LayerBand x="20" y="430" w="860" h="120" label="5 · Data & Infrastructure" tone="rose" />
+        <LayerBand x="20" y="565" w="860" h="60" label="6 · Security Observability (spans all layers)" tone="slate" />
+
+        {/* User */}
+        <Node x="380" y="38" w="140" h="52" title="User / Client" sub="web · api · mobile" tone="sky" />
+
+        {/* Gateway layer */}
+        <Node x="80" y="135" w="180" h="52" title="API Gateway" sub="rate · route · lb" tone="emerald" />
+        <Node x="360" y="135" w="180" h="52" title="AI Firewall" sub="input guardrails" tone="emerald" />
+        <Node x="640" y="135" w="180" h="52" title="Output Guard" sub="PII · safety" tone="emerald" />
+
+        {/* AI Platform */}
+        <Node x="220" y="240" w="200" h="52" title="Context Builder" sub="system prompt · history" tone="violet" />
+        <Node x="500" y="240" w="220" h="52" title="LLM Inference Engine" sub="transformer + alignment" tone="violet" />
+
+        {/* External services */}
+        <Node x="60" y="345" w="180" h="52" title="RAG Pipeline" sub="retrieve · embed · rank" tone="amber" />
+        <Node x="360" y="345" w="180" h="52" title="MCP / Tools" sub="function calling" tone="amber" />
+        <Node x="660" y="345" w="180" h="52" title="Memory Store" sub="session · long-term" tone="amber" />
+
+        {/* Data layer */}
+        <Node x="40" y="452" w="180" h="52" title="Vector DB" sub="embeddings" tone="rose" />
+        <Node x="240" y="452" w="180" h="52" title="Document Store" sub="source docs" tone="rose" />
+        <Node x="440" y="452" w="180" h="52" title="External APIs" sub="db · saas" tone="rose" />
+        <Node x="640" y="452" w="220" h="52" title="Cloud / K8s / GPU" sub="compute · network · storage" tone="rose" />
+
+        {/* Observability */}
+        <Node x="280" y="578" w="340" h="36" title="SIEM · Audit · IR · Anomaly Detection" tone="slate" />
+
+        {/* Flow arrows (animated) */}
+        <Arrow x1="450" y1="90" x2="170" y2="132" tone="sky" animated />
+        <Arrow x1="170" y1="188" x2="450" y2="132" tone="sky" animated />
+        <Arrow x1="450" y1="188" x2="730" y2="132" tone="sky" animated />
+
+        <Arrow x1="450" y1="188" x2="320" y2="238" tone="emerald" animated />
+        <Arrow x1="320" y1="292" x2="600" y2="238" tone="emerald" animated />
+        <Arrow x1="600" y1="292" x2="150" y2="342" tone="emerald" animated />
+        <Arrow x1="600" y1="292" x2="450" y2="342" tone="emerald" animated />
+        <Arrow x1="600" y1="292" x2="750" y2="342" tone="emerald" animated />
+
+        <Arrow x1="150" y1="398" x2="130" y2="450" tone="amber" animated />
+        <Arrow x1="150" y1="398" x2="330" y2="450" tone="amber" animated />
+        <Arrow x1="450" y1="398" x2="530" y2="450" tone="amber" animated />
+        <Arrow x1="750" y1="398" x2="750" y2="450" tone="amber" animated />
+
+        {/* Attack markers */}
+        <AttackMarker x="540" y="55" id="A1" label="Prompt injection at entry" />
+        <AttackMarker x="820" y="155" id="A2" label="Guardrail evasion" />
+        <AttackMarker x="740" y="260" id="A3" label="Jailbreak / TOMA" />
+        <AttackMarker x="255" y="365" id="A4" label="RAG poisoning" />
+        <AttackMarker x="555" y="365" id="A5" label="Tool abuse" />
+        <AttackMarker x="860" y="480" id="A6" label="Container breakout" />
+      </DiagramFrame>
+
+      {/* Detailed layer cards */}
+      <div className="mt-8 grid gap-3">
+        {LAYER_CARDS.map((layer, i) => (
           <motion.div
             key={layer.name}
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.05 }}
-            className={`rounded-xl border ${COLORS[layer.color]} p-5`}
+            transition={{ delay: i * 0.04 }}
+            className={`rounded-xl border ${TONE_MAP[layer.tone]} p-5`}
           >
             <div className="text-[10px] mono uppercase tracking-widest opacity-80">{layer.name}</div>
-            <div className="mt-3 grid gap-3" style={{ gridTemplateColumns: `repeat(${Math.min(layer.nodes.length, 3)}, minmax(0, 1fr))` }}>
+            <div
+              className="mt-3 grid gap-3"
+              style={{ gridTemplateColumns: `repeat(${Math.min(layer.nodes.length, 4)}, minmax(0, 1fr))` }}
+            >
               {layer.nodes.map((node) => (
                 <div key={node.title} className="rounded-lg border border-slate-800 bg-slate-950/60 p-4">
                   <div className="text-sm font-semibold text-slate-100">{node.title}</div>
@@ -45,24 +159,13 @@ export default function Architecture() {
                 </div>
               ))}
             </div>
-            {i < ARCHITECTURE_LAYERS.length - 1 && (
-              <div className="flex justify-center mt-4 -mb-2">
-                <ArrowDown className="w-4 h-4 text-slate-600" />
-              </div>
-            )}
           </motion.div>
         ))}
-
-        <div className="rounded-xl border border-slate-700 bg-gradient-to-r from-slate-900/60 to-slate-900/20 p-5">
-          <div className="text-[10px] mono uppercase tracking-widest text-slate-400">Cross-Cutting</div>
-          <div className="mt-2 text-sm font-semibold text-slate-100">Security Observability</div>
-          <div className="mt-1 text-xs text-slate-400">Monitoring · Audit · SIEM · IR — spans all layers. Blind spots and delayed detection are the primary risk.</div>
-        </div>
       </div>
 
       <InsightBox label="Architecture Risk Principle" tone="emerald">
-        The attacker needs only one path through. The defender must secure all paths. Security must be
-        applied at every step of the pipeline.
+        The attacker needs only one path through. The defender must secure all paths. Security must be applied
+        at every step of the pipeline — and observability must span every layer.
       </InsightBox>
     </>
   );

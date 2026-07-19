@@ -22,34 +22,34 @@ export default function Multimodal() {
       />
 
       <DiagramFrame title="Multi-modal Attack Surface" subtitle="Image / Audio / Doc → LLM" viewBox="0 0 820 400" height={440}>
-        <LayerBand x="20" y="20" w="260" h="350" label="Modality Inputs" tone="sky" />
-        <Node x="50" y="55" w="200" h="50" title="Image / Screenshot" sub="png, jpg, pdf pages" tone="sky" />
-        <Node x="50" y="125" w="200" h="50" title="Audio Stream" sub="mp3, wav, live mic" tone="sky" />
-        <Node x="50" y="195" w="200" h="50" title="Document" sub="pdf, docx, html" tone="sky" />
-        <Node x="50" y="265" w="200" h="50" title="Video Frames" sub="live/recorded" tone="sky" />
+        <LayerBand x="20" y="20" w="260" h="350" label="Modality Inputs" tone="sky" animated />
+        <Node x="50" y="55" w="200" h="50" title="Image / Screenshot" sub="png, jpg, pdf pages" tone="sky" animated />
+        <Node x="50" y="125" w="200" h="50" title="Audio Stream" sub="mp3, wav, live mic" tone="sky" animated />
+        <Node x="50" y="195" w="200" h="50" title="Document" sub="pdf, docx, html" tone="sky" animated />
+        <Node x="50" y="265" w="200" h="50" title="Video Frames" sub="live/recorded" tone="sky" animated />
         <AttackMarker x="235" y="80" id="M1" />
         <AttackMarker x="235" y="150" id="M2" />
         <AttackMarker x="235" y="220" id="M3" />
         <AttackMarker x="235" y="290" id="M4" />
 
-        <LayerBand x="300" y="20" w="240" h="350" label="Encoders" tone="amber" />
-        <Node x="330" y="55" w="180" h="50" title="Vision Encoder (ViT)" sub="CLIP / SigLIP" tone="amber" />
-        <Node x="330" y="125" w="180" h="50" title="Audio Encoder" sub="Whisper / mel-spec" tone="amber" />
-        <Node x="330" y="195" w="180" h="50" title="OCR + Layout" sub="structured extraction" tone="amber" />
-        <Node x="330" y="265" w="180" h="50" title="Frame Sampler" sub="temporal aggregation" tone="amber" />
+        <LayerBand x="300" y="20" w="240" h="350" label="Encoders" tone="amber" animated />
+        <Node x="330" y="55" w="180" h="50" title="Vision Encoder (ViT)" sub="CLIP / SigLIP" tone="amber" animated />
+        <Node x="330" y="125" w="180" h="50" title="Audio Encoder" sub="Whisper / mel-spec" tone="amber" animated />
+        <Node x="330" y="195" w="180" h="50" title="OCR + Layout" sub="structured extraction" tone="amber" animated />
+        <Node x="330" y="265" w="180" h="50" title="Frame Sampler" sub="temporal aggregation" tone="amber" animated />
 
-        <LayerBand x="560" y="20" w="240" h="350" label="Unified LLM" tone="emerald" />
-        <Node x="590" y="155" w="180" h="70" title="Multimodal LLM" sub="joint embedding space" tone="emerald" />
+        <LayerBand x="560" y="20" w="240" h="350" label="Unified LLM" tone="emerald" animated />
+        <Node x="590" y="155" w="180" h="70" title="Multimodal LLM" sub="joint embedding space" tone="emerald" animated />
         <AttackMarker x="680" y="110" id="M5" label="Cross-modal jailbreak" />
 
-        <Arrow x1="250" y1="80" x2="330" y2="80" tone="sky" />
-        <Arrow x1="250" y1="150" x2="330" y2="150" tone="sky" />
-        <Arrow x1="250" y1="220" x2="330" y2="220" tone="sky" />
-        <Arrow x1="250" y1="290" x2="330" y2="290" tone="sky" />
-        <Arrow x1="510" y1="80" x2="590" y2="175" tone="emerald" />
-        <Arrow x1="510" y1="150" x2="590" y2="180" tone="emerald" />
-        <Arrow x1="510" y1="220" x2="590" y2="200" tone="emerald" />
-        <Arrow x1="510" y1="290" x2="590" y2="210" tone="emerald" />
+        <Arrow x1="250" y1="80" x2="330" y2="80" tone="sky" animated />
+        <Arrow x1="250" y1="150" x2="330" y2="150" tone="sky" animated />
+        <Arrow x1="250" y1="220" x2="330" y2="220" tone="sky" animated />
+        <Arrow x1="250" y1="290" x2="330" y2="290" tone="sky" animated />
+        <Arrow x1="510" y1="80" x2="590" y2="175" tone="emerald" animated />
+        <Arrow x1="510" y1="150" x2="590" y2="180" tone="emerald" animated />
+        <Arrow x1="510" y1="220" x2="590" y2="200" tone="emerald" animated />
+        <Arrow x1="510" y1="290" x2="590" y2="210" tone="emerald" animated />
       </DiagramFrame>
 
       <div className="mt-6 grid md:grid-cols-2 gap-3">

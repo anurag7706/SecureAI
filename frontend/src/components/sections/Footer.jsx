@@ -13,7 +13,7 @@ export default function Footer() {
             </div>
             <div>
               <div className="font-bold text-slate-100">
-                Secure<span className="text-emerald-400">AI</span>-G
+                Secure<span className="text-emerald-400">AI</span>
                 <span className="text-slate-500 mono text-xs font-medium ml-1">v1.0</span>
               </div>
               <div className="text-xs text-slate-500">The Ultimate AI Security Field Guide</div>
@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
           <div>
             <div className="text-[10px] mono text-emerald-400 uppercase tracking-widest">Version</div>
-            <div className="mt-1 text-sm text-slate-300">SecureAI-G v1.0 &middot; July 2026</div>
+            <div className="mt-1 text-sm text-slate-300">SecureAI v1.0 &middot; July 2026</div>
             <div className="text-xs text-slate-500 mt-1">27 sections &middot; 10+ attack patterns &middot; 9+ incidents</div>
           </div>
           <div>

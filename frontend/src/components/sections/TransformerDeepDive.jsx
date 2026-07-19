@@ -16,25 +16,25 @@ export default function TransformerDeepDive() {
       <DiagramFrame title="Multi-Head Self-Attention with Attack Vectors" subtitle="Attention block internals" viewBox="0 0 820 460" height={520}>
         {/* Input layer */}
         <LayerBand x="20" y="20" w="780" h="80" label="Input Embeddings (batch × seq_len × d_model)" tone="slate" />
-        <Node x="60" y="38" w="120" h="46" title="Token Embeds" sub="E ∈ R^(n×d)" tone="sky" />
-        <Node x="210" y="38" w="120" h="46" title="+ Positional" sub="sin/cos or RoPE" tone="sky" />
+        <Node x="60" y="38" w="120" h="46" title="Token Embeds" sub="E ∈ R^(n×d)" tone="sky" animated />
+        <Node x="210" y="38" w="120" h="46" title="+ Positional" sub="sin/cos or RoPE" tone="sky" animated />
         <Node x="360" y="38" w="140" h="46" title="Layer Norm" sub="pre-attention" tone="slate" />
         <AttackMarker x="680" y="60" id="A1" label="Position bias" />
 
         {/* Q K V projections */}
-        <LayerBand x="20" y="130" w="780" h="110" label="Multi-Head Projections (h heads)" tone="emerald" />
-        <Node x="70" y="152" w="110" h="46" title="W_Q" sub="query proj" tone="emerald" />
-        <Node x="210" y="152" w="110" h="46" title="W_K" sub="key proj" tone="emerald" />
-        <Node x="350" y="152" w="110" h="46" title="W_V" sub="value proj" tone="emerald" />
-        <Node x="500" y="152" w="140" h="46" title="Softmax(QKᵀ/√d_k)" sub="attention weights" tone="amber" />
-        <Node x="660" y="152" w="120" h="46" title="× V" sub="weighted sum" tone="amber" />
+        <LayerBand x="20" y="130" w="780" h="110" label="Multi-Head Projections (h heads)" tone="emerald" animated />
+        <Node x="70" y="152" w="110" h="46" title="W_Q" sub="query proj" tone="emerald" animated />
+        <Node x="210" y="152" w="110" h="46" title="W_K" sub="key proj" tone="emerald" animated />
+        <Node x="350" y="152" w="110" h="46" title="W_V" sub="value proj" tone="emerald" animated />
+        <Node x="500" y="152" w="140" h="46" title="Softmax(QKᵀ/√d_k)" sub="attention weights" tone="amber" animated />
+        <Node x="660" y="152" w="120" h="46" title="× V" sub="weighted sum" tone="amber" animated />
         <AttackMarker x="580" y="215" id="A2" label="Attention manipulation via injected tokens" />
 
         {/* FFN */}
-        <LayerBand x="20" y="270" w="780" h="90" label="Feed-Forward Network + Residual" tone="sky" />
-        <Node x="90" y="292" w="140" h="46" title="Linear ↑ 4d" sub="expand" tone="sky" />
-        <Node x="260" y="292" w="120" h="46" title="GELU / SwiGLU" sub="activation" tone="sky" />
-        <Node x="410" y="292" w="140" h="46" title="Linear ↓ d" sub="project back" tone="sky" />
+        <LayerBand x="20" y="270" w="780" h="90" label="Feed-Forward Network + Residual" tone="sky" animated />
+        <Node x="90" y="292" w="140" h="46" title="Linear ↑ 4d" sub="expand" tone="sky" animated />
+        <Node x="260" y="292" w="120" h="46" title="GELU / SwiGLU" sub="activation" tone="sky" animated />
+        <Node x="410" y="292" w="140" h="46" title="Linear ↓ d" sub="project back" tone="sky" animated />
         <Node x="580" y="292" w="170" h="46" title="+ Residual + LN" sub="stabilize" tone="slate" />
         <AttackMarker x="400" y="370" id="A3" label="Backdoor triggers in FFN weights" />
 
@@ -46,7 +46,7 @@ export default function TransformerDeepDive() {
         {/* Flow arrows */}
         <Arrow x1="180" y1="61" x2="210" y2="61" />
         <Arrow x1="330" y1="61" x2="360" y2="61" />
-        <Arrow x1="500" y1="85" x2="500" y2="148" tone="sky" />
+        <Arrow x1="500" y1="85" x2="500" y2="148" tone="sky" animated />
         <Arrow x1="460" y1="175" x2="500" y2="175" />
         <Arrow x1="640" y1="175" x2="660" y2="175" />
         <Arrow x1="720" y1="200" x2="720" y2="268" tone="sky" dashed />

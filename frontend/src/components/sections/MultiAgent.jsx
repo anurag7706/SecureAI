@@ -23,16 +23,16 @@ export default function MultiAgent() {
 
       <DiagramFrame title="Multi-Agent Attack Graph" subtitle="Orchestrator + specialist agents + shared memory" viewBox="0 0 820 460" height={500}>
         {/* Orchestrator */}
-        <Node x="340" y="30" w="140" h="56" title="Orchestrator" sub="planner / router" tone="emerald" />
+        <Node x="340" y="30" w="140" h="56" title="Orchestrator" sub="planner / router" tone="emerald" animated />
 
         {/* Specialist agents in a ring */}
-        <Node x="60" y="170" w="140" h="56" title="Research Agent" sub="web search + rag" tone="sky" />
-        <Node x="240" y="170" w="140" h="56" title="Code Agent" sub="exec + tools" tone="sky" />
-        <Node x="420" y="170" w="140" h="56" title="Email Agent" sub="send / read" tone="sky" />
+        <Node x="60" y="170" w="140" h="56" title="Research Agent" sub="web search + rag" tone="sky" animated />
+        <Node x="240" y="170" w="140" h="56" title="Code Agent" sub="exec + tools" tone="sky" animated />
+        <Node x="420" y="170" w="140" h="56" title="Email Agent" sub="send / read" tone="sky" animated />
         <Node x="600" y="170" w="170" h="56" title="Compromised Agent" sub="malicious plugin" tone="rose" />
 
         {/* Shared memory */}
-        <Node x="280" y="310" w="260" h="60" title="Shared Blackboard / Memory" sub="agent-visible context" tone="amber" />
+        <Node x="280" y="310" w="260" h="60" title="Shared Blackboard / Memory" sub="agent-visible context" tone="amber" animated />
 
         {/* External tool cluster */}
         <Node x="600" y="310" w="170" h="60" title="External MCP Server" sub="attacker-controlled" tone="rose" />

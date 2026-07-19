@@ -24,18 +24,18 @@ export default function Adversarial() {
       />
 
       <DiagramFrame title="Adversarial Example Generation Pipeline" subtitle="White-box attack loop" viewBox="0 0 820 380" height={420}>
-        <LayerBand x="20" y="20" w="780" h="90" label="Clean Input Path (baseline)" tone="emerald" />
-        <Node x="60" y="40" w="120" h="50" title="Clean Input x" sub="e.g., stop sign" tone="emerald" />
-        <Node x="220" y="40" w="140" h="50" title="Neural Network fθ" sub="forward pass" tone="emerald" />
-        <Node x="400" y="40" w="140" h="50" title="Prediction: stop" sub="correct label" tone="emerald" />
+        <LayerBand x="20" y="20" w="780" h="90" label="Clean Input Path (baseline)" tone="emerald" animated />
+        <Node x="60" y="40" w="120" h="50" title="Clean Input x" sub="e.g., stop sign" tone="emerald" animated />
+        <Node x="220" y="40" w="140" h="50" title="Neural Network fθ" sub="forward pass" tone="emerald" animated />
+        <Node x="400" y="40" w="140" h="50" title="Prediction: stop" sub="correct label" tone="emerald" animated />
         <Arrow x1="180" y1="65" x2="220" y2="65" />
         <Arrow x1="360" y1="65" x2="400" y2="65" />
 
         <LayerBand x="20" y="140" w="780" h="220" label="Adversarial Path (attacker)" tone="rose" />
         <Node x="60" y="170" w="120" h="50" title="Clean Input x" sub="same as above" tone="rose" />
         <Node x="220" y="170" w="140" h="50" title="Compute ∇_x J(θ,x,y)" sub="loss gradient" tone="rose" />
-        <Node x="400" y="170" w="180" h="50" title="Perturbation η = ε·sign(∇)" sub="scaled by ε" tone="amber" />
-        <Node x="620" y="170" w="160" h="50" title="Adv Input x' = x + η" sub="clip to valid range" tone="amber" />
+        <Node x="400" y="170" w="180" h="50" title="Perturbation η = ε·sign(∇)" sub="scaled by ε" tone="amber" animated />
+        <Node x="620" y="170" w="160" h="50" title="Adv Input x' = x + η" sub="clip to valid range" tone="amber" animated />
         <Node x="220" y="280" w="140" h="50" title="Neural Network fθ" sub="same model" tone="rose" />
         <Node x="400" y="280" w="180" h="50" title="Prediction: yield (✗)" sub="misclassified" tone="rose" />
         <Arrow x1="180" y1="195" x2="220" y2="195" tone="rose" />

@@ -18,7 +18,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/5 text-emerald-300 text-xs mono uppercase tracking-widest"
         >
           <Sparkles className="w-3.5 h-3.5" />
-          SecureAI-G v1.0 &middot; by Anurag Mishra
+          SecureAI v1.0 · by Anurag Mishra
         </motion.div>
 
         <motion.h1
