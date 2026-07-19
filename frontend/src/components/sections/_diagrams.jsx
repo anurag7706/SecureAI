@@ -156,11 +156,74 @@ function edgePoint(rect, targetCx, targetCy) {
   }
 }
 
-// Connect two boxes via a straight arrow that starts/ends at their nearest edge midpoints.
-export function Connect({ from, to, tone = 'emerald', dashed = false, animated = false, label }) {
-  const a = edgePoint(from, to.cx, to.cy);
-  const b = edgePoint(to, from.cx, from.cy);
-  return <Arrow x1={a.x} y1={a.y} x2={b.x} y2={b.y} tone={tone} dashed={dashed} animated={animated} label={label} />;
+// Determine if two boxes are "aligned" (mostly horizontal or vertical relationship)
+// so a straight arrow will look clean. If not, use orthogonal L-path.
+function isAligned(from, to) {
+  const dx = Math.abs(to.cx - from.cx);
+  const dy = Math.abs(to.cy - from.cy);
+  const rowOverlap = Math.min(from.y + from.h, to.y + to.h) - Math.max(from.y, to.y);
+  const colOverlap = Math.min(from.x + from.w, to.x + to.w) - Math.max(from.x, to.x);
+  // Consider aligned when strong vertical or horizontal dominance AND some overlap on the other axis
+  if (dx > dy * 2 && rowOverlap > 4) return 'horizontal';
+  if (dy > dx * 2 && colOverlap > 4) return 'vertical';
+  return null;
+}
+
+// Build an orthogonal (right-angle) path between two boxes.
+// Exits from source's right/left/top/bottom based on relative geometry, uses one bend.
+function orthoPath(from, to) {
+  const dx = to.cx - from.cx;
+  const dy = to.cy - from.cy;
+  const preferHorizontal = Math.abs(dx) >= Math.abs(dy);
+  let s, e, mid;
+  if (preferHorizontal) {
+    s = dx > 0 ? from.right : from.left;
+    e = dx > 0 ? to.left : to.right;
+    // 3-segment path: horizontal → vertical → horizontal, bending at midX
+    mid = (s.x + e.x) / 2;
+    return { d: `M ${s.x} ${s.y} L ${mid} ${s.y} L ${mid} ${e.y} L ${e.x} ${e.y}`, endPoint: e };
+  } else {
+    s = dy > 0 ? from.bot : from.top;
+    e = dy > 0 ? to.top : to.bot;
+    mid = (s.y + e.y) / 2;
+    return { d: `M ${s.x} ${s.y} L ${s.x} ${mid} L ${e.x} ${mid} L ${e.x} ${e.y}`, endPoint: e };
+  }
+}
+
+// Connect two boxes with the best routing:
+// - Aligned nodes (same row or same column): straight edge-to-edge line
+// - Otherwise: orthogonal right-angle path
+export function Connect({ from, to, tone = 'emerald', dashed = false, animated = false, label, force }) {
+  const align = force === 'straight' ? 'horizontal' : (force === 'ortho' ? null : isAligned(from, to));
+  if (align) {
+    const a = edgePoint(from, to.cx, to.cy);
+    const b = edgePoint(to, from.cx, from.cy);
+    return <Arrow x1={a.x} y1={a.y} x2={b.x} y2={b.y} tone={tone} dashed={dashed} animated={animated} label={label} />;
+  }
+  return <OrthoArrow from={from} to={to} tone={tone} dashed={dashed} animated={animated} label={label} />;
+}
+
+export function OrthoArrow({ from, to, tone = 'emerald', dashed = false, animated = false, label }) {
+  const { d, endPoint } = orthoPath(from, to);
+  const markers = { emerald: 'url(#arrow-emerald)', rose: 'url(#arrow-rose)', sky: 'url(#arrow-sky)', amber: 'url(#arrow-amber)' };
+  const strokes = { emerald: '#10b981', rose: '#f43f5e', sky: '#38bdf8', amber: '#fbbf24' };
+  const cls = animated ? 'flow-dash' : '';
+  return (
+    <g>
+      <path
+        d={d}
+        fill="none"
+        stroke={strokes[tone]}
+        strokeOpacity={0.85}
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+        markerEnd={markers[tone]}
+        strokeDasharray={dashed && !animated ? '4 3' : ''}
+        className={cls}
+      />
+      {label && <text x={endPoint.x - 8} y={endPoint.y - 8} textAnchor="end" className="svg-text-muted" fontSize="10" fontFamily="JetBrains Mono">{label}</text>}
+    </g>
+  );
 }
 
 export function Arrow({ x1, y1, x2, y2, tone = 'emerald', dashed = false, animated = false, label }) {
