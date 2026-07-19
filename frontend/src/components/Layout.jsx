@@ -28,6 +28,7 @@ import RiskTool from './sections/RiskTool';
 import Defense from './sections/Defense';
 import Glossary from './sections/Glossary';
 import About from './sections/About';
+import Credits from './sections/Credits';
 import Footer from './sections/Footer';
 import { Menu, Sun, Moon, Shield } from 'lucide-react';
 import { useTheme } from '../theme';
@@ -137,6 +138,7 @@ export default function Layout() {
             <Defense />
             <Glossary />
             <About />
+            <Credits />
           </div>
           <Footer />
         </main>

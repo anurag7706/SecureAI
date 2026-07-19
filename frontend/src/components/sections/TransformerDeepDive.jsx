@@ -1,9 +1,25 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SectionHeader, InsightBox } from './_shared';
-import { DiagramFrame, Node, AttackMarker, Arrow, LayerBand } from './_diagrams';
+import { DiagramFrame, Node, AttackMarker, Connect, LayerBand, box } from './_diagrams';
 
 export default function TransformerDeepDive() {
+  const embed = box(50, 40, 150, 50);
+  const pos = box(230, 40, 150, 50);
+  const ln = box(410, 40, 150, 50);
+
+  const wq = box(70, 165, 130, 50);
+  const wk = box(230, 165, 130, 50);
+  const wv = box(390, 165, 130, 50);
+  const attn = box(560, 165, 210, 50);
+
+  const lin1 = box(80, 300, 150, 50);
+  const act = box(260, 300, 150, 50);
+  const lin2 = box(440, 300, 150, 50);
+  const resid = box(620, 300, 180, 50);
+
+  const head = box(280, 415, 340, 46);
+
   return (
     <>
       <SectionHeader
@@ -13,46 +29,45 @@ export default function TransformerDeepDive() {
         subtitle="The Transformer architecture is the engine of every modern LLM. Understanding self-attention, multi-head projection, and feed-forward layers reveals precisely where attackers can hijack behavior."
       />
 
-      <DiagramFrame title="Multi-Head Self-Attention with Attack Vectors" subtitle="Attention block internals" viewBox="0 0 820 460" height={520}>
-        {/* Input layer */}
-        <LayerBand x="20" y="20" w="780" h="80" label="Input Embeddings (batch × seq_len × d_model)" tone="slate" />
-        <Node x="60" y="38" w="120" h="46" title="Token Embeds" sub="E ∈ R^(n×d)" tone="sky" animated />
-        <Node x="210" y="38" w="120" h="46" title="+ Positional" sub="sin/cos or RoPE" tone="sky" animated />
-        <Node x="360" y="38" w="140" h="46" title="Layer Norm" sub="pre-attention" tone="slate" />
-        <AttackMarker x="680" y="60" id="A1" label="Position bias" />
+      <DiagramFrame title="Multi-Head Self-Attention with Attack Vectors" subtitle="attention block internals" viewBox="0 0 860 490" height={540}>
+        <LayerBand x="20" y="20" w="780" h="95" label="Input Embeddings (batch × seq_len × d_model)" tone="sky" />
+        <Node x={embed.x} y={embed.y} w={embed.w} h={embed.h} title="Token Embeds" sub="E ∈ R^(n×d)" tone="sky" />
+        <Node x={pos.x} y={pos.y} w={pos.w} h={pos.h} title="+ Positional" sub="sin/cos or RoPE" tone="sky" />
+        <Node x={ln.x} y={ln.y} w={ln.w} h={ln.h} title="Layer Norm" sub="pre-attention" tone="slate" />
 
-        {/* Q K V projections */}
-        <LayerBand x="20" y="130" w="780" h="110" label="Multi-Head Projections (h heads)" tone="emerald" animated />
-        <Node x="70" y="152" w="110" h="46" title="W_Q" sub="query proj" tone="emerald" animated />
-        <Node x="210" y="152" w="110" h="46" title="W_K" sub="key proj" tone="emerald" animated />
-        <Node x="350" y="152" w="110" h="46" title="W_V" sub="value proj" tone="emerald" animated />
-        <Node x="500" y="152" w="140" h="46" title="Softmax(QKᵀ/√d_k)" sub="attention weights" tone="amber" animated />
-        <Node x="660" y="152" w="120" h="46" title="× V" sub="weighted sum" tone="amber" animated />
-        <AttackMarker x="580" y="215" id="A2" label="Attention manipulation via injected tokens" />
+        <LayerBand x="20" y="140" w="780" h="110" label="Multi-Head Attention (h heads)" tone="emerald" />
+        <Node x={wq.x} y={wq.y} w={wq.w} h={wq.h} title="W_Q" sub="query" tone="emerald" />
+        <Node x={wk.x} y={wk.y} w={wk.w} h={wk.h} title="W_K" sub="key" tone="emerald" />
+        <Node x={wv.x} y={wv.y} w={wv.w} h={wv.h} title="W_V" sub="value" tone="emerald" />
+        <Node x={attn.x} y={attn.y} w={attn.w} h={attn.h} title="softmax(QKᵀ / √d_k) · V" sub="attention output" tone="amber" />
 
-        {/* FFN */}
-        <LayerBand x="20" y="270" w="780" h="90" label="Feed-Forward Network + Residual" tone="sky" animated />
-        <Node x="90" y="292" w="140" h="46" title="Linear ↑ 4d" sub="expand" tone="sky" animated />
-        <Node x="260" y="292" w="120" h="46" title="GELU / SwiGLU" sub="activation" tone="sky" animated />
-        <Node x="410" y="292" w="140" h="46" title="Linear ↓ d" sub="project back" tone="sky" animated />
-        <Node x="580" y="292" w="170" h="46" title="+ Residual + LN" sub="stabilize" tone="slate" />
-        <AttackMarker x="400" y="370" id="A3" label="Backdoor triggers in FFN weights" />
+        <LayerBand x="20" y="275" w="780" h="100" label="Feed-Forward + Residual" tone="violet" />
+        <Node x={lin1.x} y={lin1.y} w={lin1.w} h={lin1.h} title="Linear ↑ 4d" sub="expand" tone="violet" />
+        <Node x={act.x} y={act.y} w={act.w} h={act.h} title="GELU / SwiGLU" sub="activation" tone="violet" />
+        <Node x={lin2.x} y={lin2.y} w={lin2.w} h={lin2.h} title="Linear ↓ d" sub="project back" tone="violet" />
+        <Node x={resid.x} y={resid.y} w={resid.w} h={resid.h} title="+ Residual + LN" sub="stabilize" tone="slate" />
 
-        {/* Stack indicator */}
-        <text x="400" y="400" textAnchor="middle" fill="var(--app-text-muted)" fontSize="11" fontFamily="JetBrains Mono">↓  repeated N × (typically 24–96 layers)  ↓</text>
-        <Node x="260" y="415" w="280" h="36" title="LM Head → Logits → Sampling" sub="vocab × T temp · top-k · top-p" tone="rose" />
-        <AttackMarker x="570" y="433" id="A4" label="Logit steering, sampling exploits" />
+        <text x="420" y="405" textAnchor="middle" className="svg-text-muted" fontSize="11" fontFamily="JetBrains Mono">↓ repeated N × (typically 24–96 layers) ↓</text>
+        <Node x={head.x} y={head.y} w={head.w} h={head.h} title="LM Head → Logits → Sampling" sub="vocab · T · top-k · top-p" tone="rose" />
 
-        {/* Flow arrows */}
-        <Arrow x1="180" y1="61" x2="210" y2="61" />
-        <Arrow x1="330" y1="61" x2="360" y2="61" />
-        <Arrow x1="500" y1="85" x2="500" y2="148" tone="sky" animated />
-        <Arrow x1="460" y1="175" x2="500" y2="175" />
-        <Arrow x1="640" y1="175" x2="660" y2="175" />
-        <Arrow x1="720" y1="200" x2="720" y2="268" tone="sky" dashed />
-        <Arrow x1="230" y1="315" x2="260" y2="315" />
-        <Arrow x1="380" y1="315" x2="410" y2="315" />
-        <Arrow x1="550" y1="315" x2="580" y2="315" />
+        <Connect from={embed} to={pos} tone="sky" animated />
+        <Connect from={pos} to={ln} tone="sky" animated />
+        <Connect from={ln} to={wq} tone="emerald" animated />
+        <Connect from={ln} to={wk} tone="emerald" animated />
+        <Connect from={ln} to={wv} tone="emerald" animated />
+        <Connect from={wq} to={attn} tone="emerald" animated />
+        <Connect from={wk} to={attn} tone="emerald" animated />
+        <Connect from={wv} to={attn} tone="emerald" animated />
+        <Connect from={attn} to={lin1} tone="amber" animated />
+        <Connect from={lin1} to={act} tone="amber" animated />
+        <Connect from={act} to={lin2} tone="amber" animated />
+        <Connect from={lin2} to={resid} tone="amber" animated />
+        <Connect from={resid} to={head} tone="rose" animated />
+
+        <AttackMarker x={815} y={65} id="A1" labelAbove label="Position bias" />
+        <AttackMarker x={815} y={190} id="A2" labelAbove label="Attention hijack" />
+        <AttackMarker x={815} y={325} id="A3" labelAbove label="FFN backdoor" />
+        <AttackMarker x={640} y={438} id="A4" label="Logit steering" />
       </DiagramFrame>
 
       <div className="mt-6 grid md:grid-cols-2 gap-3">

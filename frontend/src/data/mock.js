@@ -28,6 +28,7 @@ export const NAV_SECTIONS = [
   { id: 'defense', label: 'Defense Strategy', icon: 'Shield' },
   { id: 'glossary', label: 'Glossary', icon: 'BookMarked' },
   { id: 'about', label: 'About the Author', icon: 'User' },
+  { id: 'credits', label: 'Credits & Copyright', icon: 'Copyright' },
 ];
 
 export const STATS = [

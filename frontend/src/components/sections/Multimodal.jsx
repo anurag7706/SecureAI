@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SectionHeader, InsightBox } from './_shared';
-import { DiagramFrame, Node, AttackMarker, Arrow, LayerBand } from './_diagrams';
+import { DiagramFrame, Node, AttackMarker, Connect, LayerBand, box } from './_diagrams';
 import { Image, Mic, FileImage, EyeOff } from 'lucide-react';
 
 const MODALITIES = [
@@ -12,6 +12,18 @@ const MODALITIES = [
 ];
 
 export default function Multimodal() {
+  const img = box(50, 55, 200, 55);
+  const aud = box(50, 130, 200, 55);
+  const doc = box(50, 205, 200, 55);
+  const vid = box(50, 280, 200, 55);
+
+  const vitEnc = box(320, 55, 180, 55);
+  const audEnc = box(320, 130, 180, 55);
+  const ocr = box(320, 205, 180, 55);
+  const frame = box(320, 280, 180, 55);
+
+  const llm = box(600, 165, 200, 80);
+
   return (
     <>
       <SectionHeader
@@ -21,35 +33,38 @@ export default function Multimodal() {
         subtitle="Modern AI systems consume images, audio, video, and documents. Each modality introduces a new prompt injection surface — and existing text-only defenses cannot see them."
       />
 
-      <DiagramFrame title="Multi-modal Attack Surface" subtitle="Image / Audio / Doc → LLM" viewBox="0 0 820 400" height={440}>
-        <LayerBand x="20" y="20" w="260" h="350" label="Modality Inputs" tone="sky" animated />
-        <Node x="50" y="55" w="200" h="50" title="Image / Screenshot" sub="png, jpg, pdf pages" tone="sky" animated />
-        <Node x="50" y="125" w="200" h="50" title="Audio Stream" sub="mp3, wav, live mic" tone="sky" animated />
-        <Node x="50" y="195" w="200" h="50" title="Document" sub="pdf, docx, html" tone="sky" animated />
-        <Node x="50" y="265" w="200" h="50" title="Video Frames" sub="live/recorded" tone="sky" animated />
-        <AttackMarker x="235" y="80" id="M1" />
-        <AttackMarker x="235" y="150" id="M2" />
-        <AttackMarker x="235" y="220" id="M3" />
-        <AttackMarker x="235" y="290" id="M4" />
+      <DiagramFrame title="Multi-modal Attack Surface" subtitle="image / audio / doc → encoder → LLM" viewBox="0 0 860 400" height={440}>
+        <LayerBand x="20" y="20" w="270" h="350" label="Modality Inputs" tone="sky" />
+        <LayerBand x="305" y="20" w="260" h="350" label="Encoders" tone="amber" />
+        <LayerBand x="580" y="20" w="260" h="350" label="Unified LLM" tone="emerald" />
 
-        <LayerBand x="300" y="20" w="240" h="350" label="Encoders" tone="amber" animated />
-        <Node x="330" y="55" w="180" h="50" title="Vision Encoder (ViT)" sub="CLIP / SigLIP" tone="amber" animated />
-        <Node x="330" y="125" w="180" h="50" title="Audio Encoder" sub="Whisper / mel-spec" tone="amber" animated />
-        <Node x="330" y="195" w="180" h="50" title="OCR + Layout" sub="structured extraction" tone="amber" animated />
-        <Node x="330" y="265" w="180" h="50" title="Frame Sampler" sub="temporal aggregation" tone="amber" animated />
+        <Node x={img.x} y={img.y} w={img.w} h={img.h} title="Image / Screenshot" sub="png · jpg · pdf pages" tone="sky" />
+        <Node x={aud.x} y={aud.y} w={aud.w} h={aud.h} title="Audio Stream" sub="mp3 · wav · mic" tone="sky" />
+        <Node x={doc.x} y={doc.y} w={doc.w} h={doc.h} title="Document" sub="pdf · docx · html" tone="sky" />
+        <Node x={vid.x} y={vid.y} w={vid.w} h={vid.h} title="Video Frames" sub="live · recorded" tone="sky" />
 
-        <LayerBand x="560" y="20" w="240" h="350" label="Unified LLM" tone="emerald" animated />
-        <Node x="590" y="155" w="180" h="70" title="Multimodal LLM" sub="joint embedding space" tone="emerald" animated />
-        <AttackMarker x="680" y="110" id="M5" label="Cross-modal jailbreak" />
+        <Node x={vitEnc.x} y={vitEnc.y} w={vitEnc.w} h={vitEnc.h} title="Vision Encoder" sub="CLIP / SigLIP" tone="amber" />
+        <Node x={audEnc.x} y={audEnc.y} w={audEnc.w} h={audEnc.h} title="Audio Encoder" sub="whisper / mel" tone="amber" />
+        <Node x={ocr.x} y={ocr.y} w={ocr.w} h={ocr.h} title="OCR + Layout" sub="structured extract" tone="amber" />
+        <Node x={frame.x} y={frame.y} w={frame.w} h={frame.h} title="Frame Sampler" sub="temporal agg" tone="amber" />
 
-        <Arrow x1="250" y1="80" x2="330" y2="80" tone="sky" animated />
-        <Arrow x1="250" y1="150" x2="330" y2="150" tone="sky" animated />
-        <Arrow x1="250" y1="220" x2="330" y2="220" tone="sky" animated />
-        <Arrow x1="250" y1="290" x2="330" y2="290" tone="sky" animated />
-        <Arrow x1="510" y1="80" x2="590" y2="175" tone="emerald" animated />
-        <Arrow x1="510" y1="150" x2="590" y2="180" tone="emerald" animated />
-        <Arrow x1="510" y1="220" x2="590" y2="200" tone="emerald" animated />
-        <Arrow x1="510" y1="290" x2="590" y2="210" tone="emerald" animated />
+        <Node x={llm.x} y={llm.y} w={llm.w} h={llm.h} title="Multi-modal LLM" sub="joint embedding space" tone="emerald" />
+
+        <Connect from={img} to={vitEnc} tone="sky" animated />
+        <Connect from={aud} to={audEnc} tone="sky" animated />
+        <Connect from={doc} to={ocr} tone="sky" animated />
+        <Connect from={vid} to={frame} tone="sky" animated />
+
+        <Connect from={vitEnc} to={llm} tone="emerald" animated />
+        <Connect from={audEnc} to={llm} tone="emerald" animated />
+        <Connect from={ocr} to={llm} tone="emerald" animated />
+        <Connect from={frame} to={llm} tone="emerald" animated />
+
+        <AttackMarker x={275} y={82} id="M1" />
+        <AttackMarker x={275} y={157} id="M2" />
+        <AttackMarker x={275} y={232} id="M3" />
+        <AttackMarker x={275} y={307} id="M4" />
+        <AttackMarker x={815} y={205} id="M5" labelAbove label="Cross-modal jailbreak" />
       </DiagramFrame>
 
       <div className="mt-6 grid md:grid-cols-2 gap-3">
